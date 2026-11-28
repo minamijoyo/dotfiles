@@ -11,3 +11,7 @@ RUN sudo apt update -y && sudo apt install -y extrepo \
 
 # Copy configuration files
 COPY --chown=agent:agent files/home/ /home/agent/
+
+# mise install (global)
+USER agent
+RUN mise install
