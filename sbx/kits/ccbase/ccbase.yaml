@@ -21,8 +21,8 @@ capabilities:
           command: mise install
           user: "1000"
           background: false
-        - description: direnv allow
-          command: bash -c 'eval "$(mise activate bash)" && eval "$(direnv hook bash)" && direnv allow'
+        - description: direnv allow if .evnrc exists
+          command: bash -c 'if [ -f .envrc ]; then eval "$(mise activate bash)" && eval "$(direnv hook bash)" && direnv allow; fi'
           user: "1000"
           background: false
   - type: com.docker.sandbox/host-mount@1
