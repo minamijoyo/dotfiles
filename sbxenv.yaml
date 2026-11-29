@@ -4,6 +4,7 @@ entrypoint: ["/bin/bash"]
 cmd: []
 workspace: ${{ env.projectDir }}
 kits:
+  - docker.io/sbx/claude-sessions:1.0.0
   - ${{ env.fileDir }}/src/github.com/minamijoyo/dotfiles/sbx/kits/ccbase
   - ${{ env.fileDir }}/src/github.com/minamijoyo/dotfiles/sbx/kits/cato
 lifecycle:
@@ -13,6 +14,10 @@ lifecycle:
       command: |
         git config user.name "$(git config --get user.name)"
         git config user.email "$(git config --get user.email)"
+    - name: Create claude history directory
+      command: mkdir -p ${{ env.fileDir }}/work/tmp/claude
+mounts:
+  /home/agent/claude-history: ${{ env.fileDir }}/work/tmp/claude
 env:
   # aws-vault serverモード
   AWS_REGION: ap-northeast-1
