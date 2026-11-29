@@ -25,6 +25,11 @@ capabilities:
           command: bash -c 'eval "$(mise activate bash)" && eval "$(direnv hook bash)" && direnv allow'
           user: "1000"
           background: false
+  - type: com.docker.sandbox/host-mount@1
+    config:
+      mode: "0700"
+      # 会話履歴やメモリ永続化
+      path: /home/agent/.claude/projects
   - type: com.docker.sandbox/network-policy@2
     config:
       runtime:
