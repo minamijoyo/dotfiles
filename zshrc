@@ -132,7 +132,7 @@ alias ave='(){ aws-vault exec --duration=4h $@ }'
 alias avl='(){ open -na "Google Chrome" --args --incognito --user-data-dir=$HOME/Library/Application\ Support/Google/Chrome/aws-vault/$@  $(aws-vault login --duration=4h $@ --stdout) }'
 alias cclocal='(){ ollama launch claude --model qwen3.6:35b-a3b-coding-nvfp4 -- $@ }'
 alias sbxc='(){ sbx env run -f --name $(basename $(git rev-parse --show-toplevel)) }'
-alias sbxr='(){ sbx env rm -f }'
+alias sbxr='(){ sbx env rm -f --name $(basename $(git rev-parse --show-toplevel))}'
 alias sbxe='(){ sbx exec -it -w $(pwd) $(basename $(git rev-parse --show-toplevel)) bash }'
 alias sbxg='(){ ghtkn get $@ | sbx secret set --sandbox $(basename $(git rev-parse --show-toplevel)) github -f }'
 sbxa(){ aws-vault exec --duration=15m --ecs-server --lazy $@ -- bash -c 'sbx env run -f --env-arg aws_container_credentials_full_uri=$AWS_CONTAINER_CREDENTIALS_FULL_URI --env-arg aws_container_authorization_token=$AWS_CONTAINER_AUTHORIZATION_TOKEN' }
