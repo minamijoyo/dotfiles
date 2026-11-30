@@ -10,10 +10,13 @@ capabilities:
           command: cat ~/scripts/sandbox-persistent.sh >> /etc/sandbox-persistent.sh
           user: "1000"
         - description: Set PS1
+          # sbx/claudeでの~/.bashrcでPROMPT_COMMANDでセットされているので、
+          # 一旦PROMPT_COMMANDをリセットしてからPS1をセットする必要がある。
           # PROMPT_COMMANDのリセット後にdirenv hookを読み直す必要があることに注意
           command: echo 'unset PROMPT_COMMAND; export PS1="[\W@\h]\$ "; . /etc/sandbox-persistent.sh' >> ~/.bashrc
           user: "1000"
         - description: Customize claude settings
+          # sbx/claudeで~/.claude/settings.jsonが初期化されるので、installフックで上書きする。
           command: cp ~/claude/settings.json ~/.claude/settings.json
           user: "1000"
       startup:
@@ -22,13 +25,16 @@ capabilities:
           user: "1000"
           background: false
         - description: direnv allow if .evnrc exists
+          # startupフックでは/etc/sandbox-persistent.shは読み込まれていないので、明示的に読み込みが必要。
           command: bash -c 'if [ -f .envrc ]; then eval "$(mise activate bash)" && eval "$(direnv hook bash)" && direnv allow; fi'
           user: "1000"
           background: false
   - type: com.docker.sandbox/host-mount@1
     config:
       mode: "0700"
-      # 会話履歴やメモリ永続化
+      # sbx/claude-sessions:1はsymlink経由でMEMORY.mdの書き込みが発生し警告が出るので
+      # host-mount@1を使って永続化したいprojectsだけピンポイントにマウントする。
+      # volume@1はローカルで作成できるが、現状削除する手段がない。
       path: /home/agent/.claude/projects
   - type: com.docker.sandbox/network-policy@2
     config:

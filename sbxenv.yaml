@@ -9,16 +9,15 @@ kits:
 lifecycle:
   initialize:
     - name: Set git identity
-      # kit v3のgit-identity@1はincludeIfを解決できないのでホスト側で解決する
+      # git-identity@1はincludeIfを解決できないのでホスト側で解決する
       command: |
         git config user.name "$(git config --get user.name)"
         git config user.email "$(git config --get user.email)"
     - name: Create claude mount target
-      # sbx/claude-sessions:1はsymlinkを使うのでMEMORY.mdの書き込みで警告が出るので
-      # ccbaseでhost-mount@1を使って永続化したいprojectsだけピンポイントにマウントする。
       # マウント先のホスト側のディレクトリは存在している必要がある。
       command: mkdir -p ${{ env.fileDir }}/work/tmp/claude/projects
 mounts:
+  # 会話履歴やメモリの永続化
   /home/agent/.claude/projects: ${{ env.fileDir }}/work/tmp/claude/projects
 env:
   # aws-vault serverモード
